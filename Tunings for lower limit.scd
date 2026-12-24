@@ -12,8 +12,6 @@ Quarks.install("DissonanceLib");
 // First try (July 2023)
 // generate a ratio array from harmonics 16 to 28
 a = (16..28).harmonicsToRatios;
-
-// written explicitly:
 //-> [[1, 1], [17, 16], [9, 8], [19, 16], [5, 4], [21, 16], [11, 8], [23, 16], [3, 2], [25, 16], [13, 8], [27, 16], [7, 4]];
 
 // show which intervals in the Huygens-Fokker list of intervals fall close to this tuning:
@@ -32,8 +30,6 @@ Pbind(\freq, Pseq(a.ratioToFreq(440*2/3), inf)).play
 // Second try:
 // ratios derived from harmonics 33 to 45:
 b = (33..45).harmonicsToRatios;
-
-// explicitly:
 //-> [[1, 1], [34, 33], [35, 33], [12, 11], [37, 33], [38, 33], [13, 11], [40, 33], [41, 33], [14, 11], [43, 33], [4, 3], [15, 11]];
 
 b.ratioSort.ratioToName;
@@ -79,7 +75,6 @@ Pbind(\freq, Pseq(e.ratioSort.ratioToFreq(440*2/3), inf)).play
 ~h.do(_.postln);
 e.cents.differentiate.round(0.01).do(_.postln);
 z = e.ratioSort.ratioToFreq(~f).asNote;
-
 y = e.ratioSort;
 y.do{|x,i| postf("ratio: %\t\tnote:%\n", x.ratioPost, z[i])}
 y.cents.round(0.01).do(_.postln);
@@ -95,42 +90,39 @@ Next round of tryouts from which the tuning was selected
 
 */
 
-// límites: 7, 3, 11, 13, 23
+// limits: 7, 3, 11, 13, 23
 a = [42, 45, 48, 51, 54, 57];
 a.harmonicsToRatios.ratioToFreq(~f).asNote;
 a.subharmonicsToRatios.ratioToFreq(~f).asNote;
 
 
 
-(23..34).subharmonicsToRatios.ratioToFreq(~f).asNote
-h = (23..34).subharmonicsToRatios
-i = (23..34).harmonicsToRatios
-j = (34..45).harmonicsToRatios
-46-12
-p = PitchSet.with(j)
-w = p.separateIntoPrimes
+(23..34).subharmonicsToRatios.ratioToFreq(~f).asNote;
+h = (23..34).subharmonicsToRatios;
+i = (23..34).harmonicsToRatios;
+j = (34..45).harmonicsToRatios;
 
-w[0].ratioToFreq(~f).asNote
+// make a PitchSet out of harmonics 34 to 45:
+p = PitchSet.with(j);
+w = p.separateIntoPrimes;
 
-w[5]
+factors.maxItem
+// divide into subsets based on primes:
+w.do{|x| x.do{|y| postf("Pitch distance: % \t ratio: %\n", y.pitchDistance.round(0.01), y)}};
 
-m = (48..60).harmonicsToRatios.ratioSort
+
+m = (48..60).harmonicsToRatios.ratioSort;
 l = (48..60).harmonicsToRatios.ratioToFreq(~f).asNote
 
-~parciales = [48, 50, 52, 54, 55, 56, 57];
-~parciales.harmonicsToRatios
-
-~segunIArtic = [48, 50, 52, 54, 55, 56, 57, 62]
-~segunIArtic.harmonicsToRatios
+~partials = [48, 50, 52, 54, 55, 56, 57];
+~partials.harmonicsToRatios;
 
 
-~hipotesis = (29..37).subharmonicsToRatios; // se me hace que no
-~h2 = (22..29).subharmonicsToRatios
-~h3 = (22..29).harmonicsToRatios
-
-Array.primes(37)
+Array.primes(37); // this is what the main tuning was based on
 
 
+
+// all of these are strange ratios:
 [[74, 60].cents].centsToName
 [[23, 18].cents].centsToName
 [[31, 24].cents].centsToName
