@@ -120,41 +120,24 @@ l = (48..60).harmonicsToRatios.ratioToFreq(~f).asNote
 
 Array.primes(37); // this is what the main tuning was based on
 
-
-
 // all of these are strange ratios:
-[[74, 60].cents].centsToName
-[[23, 18].cents].centsToName
-[[31, 24].cents].centsToName
-[[29, 22].cents].centsToName
-[[34, 25].cents].centsToName
-~raros = [[23,18],[29, 22], [31, 24], [37,30], [34,25]]
-~raros.ratioToHarmonics
-~raros.ratioToSubharmonics
-
-~raros.ratioSort.harmonicDistance
-~raros.ratioSort.ratioToName
-~raros.harmonicity
-[37,30].harmonicity
-[21, 17].harmonicity
-
-~rarosClean = [[37,30], [23,18], [29,22], [34,25]]
-~rarosClean.ratioToHarmonics
-~rarosClean.ratioToHarmonics.differentiate
-~rarosClean.ratioToSubharmonics
+[[74, 60].cents].centsToName;
+[[23, 18].cents].centsToName;
+[[31, 24].cents].centsToName;
+[[29, 22].cents].centsToName;
+[[34, 25].cents].centsToName;
+~rare = [[23,18],[29, 22], [31, 24], [37,30], [34,25]];
+~rare.ratioToHarmonics; // way too high!
+~rare.ratioToSubharmonics; // way too far away to be subharmonics
+[[4,3], [6,5],[10,7]].ratioToSubharmonics; // for comparison
 
 
-[74,60].ratioToHarmonics
-[74,60].ratioToSubharmonics
+~rare.ratioSort.ratioToName; // no famous intervals lie nearby each of these intervals
+~rare.ratioSort.gradusSuavitatis; // their Euler harmonic distance (quite high)
 
-[[4,3], [6,5],[10,7]].ratioToSubharmonics
-[2,3,5,11].subharmonicsToRatios
 
-74.lcm(60).div(60)
-60.lcm(74).div(74)
 
-34.lcm(25).div(25)
-25.lcm(34).div(34)
+
 
 k = PitchSet.with((48..60).harmonicsToRatios, PitchSet.unisons.dim3.et53[1]);
 x = k.separateIntoPrimes
@@ -163,69 +146,53 @@ x.do(_.postln)
 
 w = (48..60).harmonicsToRatios.ratioSort;
 
-Array.primes(37)
+
+/*
+    this is the hand picked tuning used in 2023
+    it combines the partials and adds the rare intervals by hand
+
+*/
 ~tun = [[1,1], [9,8], [25,24], [7,6],[55,48], [13,12], [34,25], [19,16], [23,18],[29, 22], [31, 24], [74,60]];
 
 
-~tun.ratioSort.ratioDifferentiate
-~tun.ratioSort.ratioToName
-
-[19,16].katapykne
-[74,60].katapykne
-
-[37,30].cents
-[37,30].gradusSuavitatis
-[21,17].gradusSuavitatis
+~tun.ratioSort.ratioDifferentiate; // adjacency intervals
+~tun.ratioSort.ratioToName; // names
 
 
-r = ~tun.ratioSort
-h = ~tun.ratioSort.ratioToFreq(~f).round(0.01)
-j = ~tun.ratioSort.ratioToFreq(~f).round(0.0001)
+r = ~tun.ratioSort;
+j = ~tun.ratioSort.ratioToFreq(~f).round(0.0001); //convert to Hz
+j.differentiate.do(_.postln); // show beating frequencies
+t = ~tun.ratioSort.ratioToFreq(~f).asNote; // show as notes
 
-j.differentiate.do(_.postln)
-t = ~tun.ratioSort.ratioToFreq(~f).asNote
+~tun.ratioToHarmonics; // imposible to obtain via harmonics or subharmonics
+~tun.ratioToSubharmonics;
 
-~tun.ratioToHarmonics
-~tun.ratioToSubharmonics
 
-12*11*10
-h.do(_.postln)
+r.do{|x,i| postf("ratio: %  \t\tnote:%\n", x.ratioPost, t[i])}; // make a list for the spreadsheet
 
-r.do{|x,i| postf("ratio: %\t\tnote:%\n", x.ratioPost, t[i])}
-
-Pdup
-[60].harmonicsToRatios
-
-o = Recorder.new(s);
-o.recHeaderFormat = "wav";
-o.recSampleFormat = "int24";
-o.filePrefix = "tuning_";
-o.record(numChannels: 2)
+// play as a scale:
 Pbind(\freq, Pseq(r.ratioToFreq(~f*4) ++ [\r], 3), \dur, Pdup(13, Pseq([2, 1.5, 1], 1))).play
-o.stopRecording
-
-74.factors
-
-r.cents.centsToName
-r.cents.differentiate.round(0.01).do(_.postln)
 
 
 
-// nueva propuesta 2026:
+/*
 
+ new proposals for 2026:
+
+*/
 
 ~parts = [48, 50, 52, 54, 55, 56, 57];
 q = ~parts.collect(_.factors).collect{|x| x.removeDuplicates.reject{|y| y < 3}};
 
-// factores: 3, 5, 13, 3 (54), 11(5), 7, 19(3)
+// factors: 3, 5, 13, 3 (54), 11(5), 7, 19(3)
 
 ~parts2 = [48, 50, 52, 54, 55, 56, 57];
 
-~tun1 = ~parts2.harmonicsToRatios.ratioSort;// quitamos 9/8 de la ecuación
+~tun1 = ~parts2.harmonicsToRatios.ratioSort;// take 9/8 out of the equation
 //~tun2 = ~parts2.subharmonicsToRatios.ratioSort
 
-~tun1.cents.differentiate.mean;
-~dif1 = ~tun1.ratioDifferentiate[1..];
+~tun1.cents.differentiate.mean; // mean size of intervals in cents
+~dif1 = ~tun1.ratioDifferentiate[1..]; // adjacency intevals
 
 ~hyp1 = ~tun1.collect{|x, i| x.ratioMul(~dif1.wrapAt(i+1))};
 
@@ -240,10 +207,10 @@ q = ~parts.collect(_.factors).collect{|x| x.removeDuplicates.reject{|y| y < 3}};
 
 ~hypo2 = ~tun1 ++ ~secondTunPart2;
 
-~hypo2.ratioDifferentiate
-~hypo2.cents.differentiate.mean
+~hypo2.ratioDifferentiate;
+~hypo2.cents.differentiate.mean;
 
-Pbind(\freq, Pseq(~hypo2.ratioToFreq(~f*4) ++ [\r], 3), \dur, Pdup(13, Pseq([1, 0.75, 0.25], 1))).play
+Pbind(\freq, Pseq(~hypo2.ratioToFreq(~f*4) ++ [\r], 3), \dur, Pdup(13, Pseq([1, 0.75, 0.25], 1))).play;
 
 
 
