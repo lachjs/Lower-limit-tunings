@@ -1,13 +1,11 @@
+// The code uses SC as a calculator, so evaluate each line separately
+
 // Needs JS Lach's microtonal extensions to SC:
 Quarks.install("DissonanceLib");
 
 
-// The code uses SC as a calculator, so evaluate each line separately
-
-
 // fundamental freq:
 ~f = 38.midicps; // D2
-
 
 // First try (July 2023)
 // generate a ratio array from harmonics 16 to 28
@@ -80,8 +78,7 @@ y.do{|x,i| postf("ratio: %\t\tnote:%\n", x.ratioPost, z[i])}
 y.cents.round(0.01).do(_.postln);
 
 
-
-Pbind(\freq, Pseq(e.ratioToFreq(440*2/3), inf)).play
+Pbind(\freq, Pseq(e.ratioToFreq(440*2/3), inf)).play;
 
 
 /*
@@ -181,14 +178,13 @@ Pbind(\freq, Pseq(r.ratioToFreq(~f*4) ++ [\r], 3), \dur, Pdup(13, Pseq([2, 1.5, 
 
 */
 
+// partialas from 48 to 60 that have prime factors lower than 19
 ~parts = [48, 50, 52, 54, 55, 56, 57];
-q = ~parts.collect(_.factors).collect{|x| x.removeDuplicates.reject{|y| y < 3}};
-
+~parts.collect(_.factors); // no prime factors higher than 19
+q = ~parts.collect(_.factors).collect{|x| x.removeDuplicates.reject{|y| y < 3}}; // without octaves
 // factors: 3, 5, 13, 3 (54), 11(5), 7, 19(3)
 
-~parts2 = [48, 50, 52, 54, 55, 56, 57];
-
-~tun1 = ~parts2.harmonicsToRatios.ratioSort;// take 9/8 out of the equation
+~tun1 = ~parts.harmonicsToRatios.ratioSort;// take 9/8 out of the equation
 //~tun2 = ~parts2.subharmonicsToRatios.ratioSort
 
 ~tun1.cents.differentiate.mean; // mean size of intervals in cents
