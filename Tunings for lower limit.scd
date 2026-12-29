@@ -2,9 +2,9 @@
 
 
 Tuning proposals for Michael Winter's lower limit
-Collaboration with Diego Castro Magas and Cristián Alvear Montecino
+By Juan Sebastián Lach, 2023-2026
+In collaboration with Diego Castro Magas and Cristián AlvearMontecino
 
-by Juan Sebastián Lach, 2023-2026
 
 */
 
