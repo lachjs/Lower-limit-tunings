@@ -1,4 +1,15 @@
-// The code uses SC as a calculator, so evaluate each line separately
+/*
+
+
+Tuning proposals for Michael Winter's lower limit
+Collaboration with Diego Castro Magas and Cristián Alvear Montecino
+
+by Juan Sebastián Lach, 2023-2026
+
+*/
+
+// The code uses SC as a calculator, evaluate each line separately
+
 
 // Needs JS Lach's microtonal extensions to SC:
 Quarks.install("DissonanceLib");
